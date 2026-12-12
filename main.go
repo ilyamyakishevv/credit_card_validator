@@ -74,7 +74,6 @@ func loadBankData(path string) ([]Bank, error) {
 	if err := scanner.Err(); err != nil {
 		return nil, err
 	}
-	defer file.Close()
 	return banks, nil
 }
 
