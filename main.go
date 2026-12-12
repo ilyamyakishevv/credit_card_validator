@@ -59,7 +59,7 @@ func main() {
 	if checkBank == nil {
 		fmt.Println("Банк: Не определен")
 	} else {
-		fmt.Println("Банк:", checkBank)
+		fmt.Println("Банк:", checkBank.Name)
 	}
 	LuhnCheckResult := LuhnCheck(cardNumber)
 	fmt.Println("Валдиен по Луне:", LuhnCheckResult)
