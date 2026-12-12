@@ -54,6 +54,7 @@ func loadBankData(path string) ([]Bank, error) {
 	if error != nil {
 		return nil, error
 	}
+	defer file.Close()
 	scanner := bufio.NewScanner(file)
 	for scanner.Scan() {
 		line := scanner.Text()
