@@ -81,9 +81,10 @@ func main() {
 
 	banks, err := loadBankData("banks.txt")
 	if err != nil {
-		fmt.Println("Ошибка загрузки данных:", err)
+		fmt.Println("Не удалось загрузить банки:", err)
 		return
 	}
+	fmt.Println("Загружено банков:", len(banks))
 	cardNumber := "4000123456789017"
 	checkBank := DetectBank(cardNumber, banks)
 	if checkBank == nil {
