@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"os"
 	"strings"
 )
 
@@ -46,13 +48,41 @@ func LuhnCheck(cardNumber string) bool {
 	return sum%10 == 0
 }
 
+func loadBankData(path string) ([]Bank, error) {
+	var banks []Bank
+	file, error := os.Open(path)
+	if error != nil {
+		return nil, error
+	}
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {
+		line := scanner.Text()
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		parts := strings.Split(line, ",")
+		if len(parts) != 2 {
+			return nil, fmt.Errorf("некорректное количество частей в записи: %q", line)
+		}
+		parts[0] = strings.TrimSpace(parts[0])
+		parts[1] = strings.TrimSpace(parts[1])
+		banks = append(banks, Bank{Name: parts[0], Prefix: parts[1]})
+
+	}
+	if err := scanner.Err(); err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	return banks, nil
+}
+
 func main() {
 
-	banks := []Bank{
-		{Name: "Lunar Bank", Prefix: "4000"},
-		{Name: "Mars Credit Union", Prefix: "5000"},
-		{Name: "Jupiter Trust", Prefix: "8000"},
-		{Name: "Saturn Ring", Prefix: "7000"},
+	banks, err := loadBankData("banks.txt")
+	if err != nil {
+		fmt.Println("Ошибка загрузки данных:", err)
+		return
 	}
 	cardNumber := "4000123456789017"
 	checkBank := DetectBank(cardNumber, banks)
