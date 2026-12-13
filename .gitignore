@@ -1,0 +1,15 @@
+# Скомпилированные бинарники
+*.exe
+*.dll
+credit-card-validator
+
+# Тестовые бинарники Go и отчёт о покрытии
+*.test
+coverage.out
+
+# Папки IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
