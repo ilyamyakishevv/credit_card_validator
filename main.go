@@ -87,6 +87,23 @@ func getUserInput() string {
 	return input
 }
 
+func validateInput(cardNumber string) error {
+	var minLen int = 13
+	var maxLen int = 19
+	if len(cardNumber) < minLen {
+		return fmt.Errorf("строка слишком короткая: %d символов", len(cardNumber))
+	}
+	if len(cardNumber) > maxLen {
+		return fmt.Errorf("строка слишком длинная: %d символов", len(cardNumber))
+	}
+	for _, char := range cardNumber {
+		if char < '0' || char > '9' {
+			return fmt.Errorf("обнаружен недопустимый символ: %q", char)
+		}
+	}
+	return nil
+}
+
 func main() {
 
 	banks, err := loadBankData("banks.txt")
@@ -102,13 +119,22 @@ func main() {
 			fmt.Println("До свидания!")
 			break
 		}
+		err := validateInput(cardNumber)
+		if err != nil {
+			fmt.Println(err)
+			continue
+		}
+		LuhnCheckResult := LuhnCheck(cardNumber)
+		if LuhnCheckResult == false {
+			fmt.Println("Не валиден по Луне")
+			continue
+		}
 		checkBank := DetectBank(cardNumber, banks)
 		if checkBank == nil {
 			fmt.Println("Банк: Не определен")
 		} else {
 			fmt.Println("Банк:", checkBank.Name)
 		}
-		LuhnCheckResult := LuhnCheck(cardNumber)
-		fmt.Println("Валдиен по Луне:", LuhnCheckResult)
+
 	}
 }
