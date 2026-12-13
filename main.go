@@ -50,9 +50,9 @@ func LuhnCheck(cardNumber string) bool {
 
 func loadBankData(path string) ([]Bank, error) {
 	var banks []Bank
-	file, error := os.Open(path)
-	if error != nil {
-		return nil, error
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, err
 	}
 	defer file.Close()
 	scanner := bufio.NewScanner(file)
@@ -124,8 +124,7 @@ func main() {
 			fmt.Println(err)
 			continue
 		}
-		LuhnCheckResult := LuhnCheck(cardNumber)
-		if LuhnCheckResult == false {
+		if !LuhnCheck(cardNumber) {
 			fmt.Println("Не валиден по Луне")
 			continue
 		}
